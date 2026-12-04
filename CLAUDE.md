@@ -293,7 +293,7 @@ REPLAY_MODE=false       # true to run on fixture inputs
 | 12 | Single-line advice (AdviceBanner) | 🟢 Done |
 | 13 | Tooltip voice-over (Android TTS) | 🟡 Hook ready; Kotlin module requires NDK (Phase 10) |
 | 14 | Dynamic annotation invalidation | 🟢 Done — store method + WebSocket wiring complete |
-| 15 | Working APK (installable on Android) | 🔴 Not started |
+| 15 | Working APK (installable on Android) | 🟡 In progress — Gradle builds; dependency compatibility resolved |
 
 **Stretch goals:** Floating overlay, what-if simulation, advanced vision/OCR, 30-day timeline, live battle guidance, native annotation overlay over live game.
 
@@ -301,17 +301,17 @@ REPLAY_MODE=false       # true to run on fixture inputs
 
 ## 13. Current Implementation Status
 
-> **Status as of 2026-12-05 (Phase 3 complete)**
+> **Status as of 2026-12-05 (Phase 4 complete; APK build in progress)**
 
 | Area | Status | Notes |
 |---|---|---|
 | Repository | ✅ Phase 1 complete | `.gitignore` updated, CLAUDE.md, docs/, DEVELOPMENT_PLAN.md |
 | Mobile application | 🟢 Phase 2 complete | 12 screens; 5 stores; 17 common + 5 annotation components; SVG canvas; TTS hook; TS 0 errors |
-| Backend | 🟢 Phase 3 complete | FastAPI v0.3.0; 15 REST endpoints; full WS; DB repos; CoC API + retries; game knowledge catalogue |
-| Android native modules | 🟡 Phase 4 written | Kotlin written: ObserverService, NativeBridge, NativeBridgePackage, AndroidManifest updated; NDK still required for compilation |
+| Backend | 🟢 Phase 3 complete | FastAPI v0.3.0; 25 REST endpoints; full WS; DB repos; CoC API + retries; demo_mode support |
+| Android native modules | 🟡 Phase 4 written | Kotlin written: ObserverService, NativeBridge (currentActivity fixed), NativeBridgePackage; NDK required for compile |
 | Agent implementations | 🔴 Not started | Stubs only; Phase 5 |
 | Database / schemas | 🟢 Phase 4 complete | 7 models + repository layer; Pydantic ↔ TS type consistency; `observation.py` schema added; 163 tests passing |
-| CoC API integration | 🟢 Phase 3 complete | Player/clan/war; retries; 5-min cache; graceful fallback without key |
+| CoC API integration | 🟢 Phase 3 complete | Player/clan/war; retries; 5-min cache; graceful fallback; demo_mode bypass for local testing |
 | WebSocket pipeline | 🟢 Phase 3 complete | Session auth (token); heartbeats; player isolation; reconnect; annotation invalidation |
 | Deterministic validators | 🟡 Phase 3 partial | Resource, builder, hero, army, scheduling engine done; revision loop wires in Phase 5 |
 | Annotation system | 🟢 Phase 2 complete | AnnotationCanvas (SVG), AnnotationPointer (5 types), AnnotationTooltip, AdviceBanner, GameFrameViewer |
@@ -319,15 +319,16 @@ REPLAY_MODE=false       # true to run on fixture inputs
 | Replay Mode | 🟢 Phase 4 complete | 5-step demo sequence; 6 fixture JSON files; replay_runner.py; all marked is_replay=True |
 | UI / screens | 🟢 Phase 4 updated | Observer status panel on Home screen; observerStore wired; all screens updated |
 | Game knowledge catalogue | 🟢 Phase 3 complete | Buildings, troops, heroes, spells, TH prerequisites, upgrade cost estimates |
-| Observer pipeline | 🟢 Phase 4 complete | frame_processor, screen_classifier, 6 extractors, ocr_normalizer, visual_structure, event_emitter, observer agent |
-| APK | 🔴 Not started | Phase 10 |
+| Observer pipeline | 🟢 Phase 4 complete | frame_processor, screen_classifier (RAID_RESULT fix), 6 extractors, ocr_normalizer, visual_structure, event_emitter |
+| APK | 🟡 Build in progress | Gradle OK; Reanimated upgraded to 4.8.1 + worklets 0.14.1; NativeBridge fixed; build running |
+| Screen classifier | 🟢 Fixed | RAID_RESULT rules reordered before RAID_ACTIVE; replay step 5 now classifies correctly |
 
 ---
 
 ## 14. Critical Technical Blockers
 
 1. **✅ Resolved** — React Native CLI initialized at `mobile/` (RN 0.88.1, bare workflow).
-2. **NDK required for Kotlin compilation** — `ObserverService.kt`, `NativeBridge.kt`, `NativeBridgePackage.kt` written and registered in `MainApplication.kt`; `AndroidManifest.xml` updated. Kotlin code will not compile until NDK is installed: `sdkmanager "ndk;26.1.10909125" "cmake;3.22.1"` or via Android Studio SDK Manager. Compilation verified in Phase 10 (APK build).
+2. **NDK required for Kotlin compilation** — `ObserverService.kt`, `NativeBridge.kt`, `NativeBridgePackage.kt` written and registered in `MainApplication.kt`; `AndroidManifest.xml` updated. `NativeBridge.kt` uses `reactApplicationContext.currentActivity` (fixed for RN 0.88+). Kotlin code will not compile until NDK is installed: `sdkmanager "ndk;26.1.10909125" "cmake;3.22.1"` or via Android Studio SDK Manager.
 3. **✅ Resolved** — `backend/` Python 3.10 venv + all deps installed; FastAPI running.
 4. **CoC API key** — Required in `.env`. Register at https://developer.clashofclans.com.
 5. **Gemini API key** — Required in `.env`. Register at https://aistudio.google.com.
@@ -395,6 +396,6 @@ REPLAY_MODE=false       # true to run on fixture inputs
 
 ---
 
-*Last updated: 2026-12-05 | Session: Phase 4 — Game Observer and Visual Recognition*  
+*Last updated: 2026-12-05 | Session: APK Build + Handover Preparation*  
 *Source documents: "Elixyr Scope writing.pdf" + "ELIXYR_Full_Project_Scope.docx"*  
 *Update this file whenever architecture changes, features ship, or blockers are resolved.*

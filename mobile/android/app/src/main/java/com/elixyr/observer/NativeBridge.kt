@@ -52,7 +52,7 @@ class NativeBridge(reactContext: ReactApplicationContext) :
 
     @ReactMethod
     fun requestScreenCapture(promise: Promise) {
-        val activity = currentActivity ?: run {
+        val activity = reactApplicationContext.currentActivity ?: run {
             promise.reject("NO_ACTIVITY", "No active Android activity")
             return
         }

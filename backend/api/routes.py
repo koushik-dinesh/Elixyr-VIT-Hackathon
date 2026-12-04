@@ -67,6 +67,20 @@ async def readiness_check(db: AsyncSession = Depends(get_db)):
 
 class ConnectPlayerRequest(BaseModel):
     player_tag: str
+    demo_mode: bool = False  # bypass CoC API; create a demo profile for local testing
+
+
+def _make_demo_profile(tag: str) -> PlayerProfile:
+    return PlayerProfile(
+        tag=tag,
+        name="Demo Chief [DEMO]",
+        town_hall_level=12,
+        exp_level=180,
+        trophies=3200,
+        war_stars=850,
+        clan_name="Demo Clan",
+        clan_tag="#DEMO",
+    )
 
 
 @router.post("/players/connect")
@@ -79,21 +93,25 @@ async def connect_player(
         tag = f"#{tag}"
     tag = tag.upper()
 
-    profile = await fetch_player_profile(tag)
-    if not profile:
-        raise HTTPException(
-            status_code=503,
-            detail="Could not fetch player profile. Verify player tag and COC_API_KEY.",
-        )
+    if body.demo_mode:
+        profile = _make_demo_profile(tag)
+    else:
+        profile = await fetch_player_profile(tag)
+        if not profile:
+            raise HTTPException(
+                status_code=503,
+                detail="Could not fetch player profile. Verify player tag and COC_API_KEY.",
+            )
 
     player = await upsert_player(db, profile)
 
     # Create a new session
-    db_session = await create_session(db, player.tag, is_replay=False)
+    db_session = await create_session(db, player.tag, is_replay=body.demo_mode)
     mem_session = create_session_token(player.tag, db_session.id)
 
     return {
         "status": "connected",
+        "demo_mode": body.demo_mode,
         "player": profile.model_dump(),
         "session_id": db_session.id,
         "session_token": mem_session.token,

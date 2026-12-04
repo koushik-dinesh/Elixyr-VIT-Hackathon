@@ -20,12 +20,16 @@ _CONFIDENCE_THRESHOLD = 0.75  # below this, try Gemini
 
 # Keyword → (screen_type, confidence) ordered by specificity
 _KEYWORD_RULES: list[tuple[list[str], ScreenType, float]] = [
-    # RAID_ACTIVE — highest priority; unique in-battle indicators
+    # RAID_RESULT — checked first; "attack result"/"battle over" are unique to result screen
+    (["attack result", "battle over"], ScreenType.RAID_RESULT, 0.95),
+    (["attack result", "victory"], ScreenType.RAID_RESULT, 0.95),
+    (["attack result", "defeat"], ScreenType.RAID_RESULT, 0.95),
+    (["loot earned", "battle over"], ScreenType.RAID_RESULT, 0.90),
+    (["you earned", "victory", "defeat"], ScreenType.RAID_RESULT, 0.90),
+    (["loot earned", "resources gained"], ScreenType.RAID_RESULT, 0.85),
+    # RAID_ACTIVE — unique in-battle indicators
     (["troops remaining", "time remaining", "deploy", "next wave"], ScreenType.RAID_ACTIVE, 0.90),
     (["destruction", "stars earned"], ScreenType.RAID_ACTIVE, 0.85),
-    # RAID_RESULT
-    (["attack result", "you earned", "victory", "defeat", "battle over"], ScreenType.RAID_RESULT, 0.90),
-    (["loot earned", "resources gained"], ScreenType.RAID_RESULT, 0.85),
     # ENEMY_PREVIEW
     (["scout", "enemy village", "start attack", "end battle"], ScreenType.ENEMY_PREVIEW, 0.88),
     (["village info", "defense log"], ScreenType.ENEMY_PREVIEW, 0.80),
