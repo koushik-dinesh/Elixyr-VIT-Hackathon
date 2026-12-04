@@ -1,0 +1,19 @@
+{
+  "_note": "DEMO DATA — is_replay: true. Not real game data.",
+  "frame_id": "fixture_war_001",
+  "screen_type": "WAR_SCREEN",
+  "frame_width": 1920,
+  "frame_height": 1080,
+  "is_replay": true,
+  "ocr_blocks": [
+    {"text": "Clan War", "x": 0.40, "y": 0.05, "w": 0.20, "h": 0.05, "confidence": 0.95},
+    {"text": "Battle Day", "x": 0.40, "y": 0.11, "w": 0.20, "h": 0.04, "confidence": 0.90},
+    {"text": "Total Stars 24/50", "x": 0.35, "y": 0.20, "w": 0.30, "h": 0.04, "confidence": 0.88},
+    {"text": "Attacks Remaining 3", "x": 0.35, "y": 0.26, "w": 0.30, "h": 0.04, "confidence": 0.87},
+    {"text": "vs. Dragon Clan", "x": 0.35, "y": 0.32, "w": 0.30, "h": 0.04, "confidence": 0.85},
+    {"text": "5h 44m", "x": 0.44, "y": 0.90, "w": 0.12, "h": 0.04, "confidence": 0.90},
+    {"text": "Attack!", "x": 0.40, "y": 0.80, "w": 0.20, "h": 0.06, "confidence": 0.95},
+    {"text": "Enemy Clan", "x": 0.60, "y": 0.40, "w": 0.15, "h": 0.04, "confidence": 0.85},
+    {"text": "Our Clan", "x": 0.25, "y": 0.40, "w": 0.15, "h": 0.04, "confidence": 0.85}
+  ]
+}

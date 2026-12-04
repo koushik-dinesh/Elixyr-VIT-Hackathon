@@ -1,0 +1,21 @@
+{
+  "_note": "DEMO DATA — is_replay: true. Not real game data.",
+  "frame_id": "fixture_result_001",
+  "screen_type": "RAID_RESULT",
+  "frame_width": 1920,
+  "frame_height": 1080,
+  "is_replay": true,
+  "ocr_blocks": [
+    {"text": "Attack Result", "x": 0.35, "y": 0.05, "w": 0.30, "h": 0.06, "confidence": 0.95},
+    {"text": "Victory", "x": 0.40, "y": 0.13, "w": 0.20, "h": 0.06, "confidence": 0.95},
+    {"text": "2 ★★", "x": 0.42, "y": 0.22, "w": 0.16, "h": 0.08, "confidence": 0.90},
+    {"text": "Destruction", "x": 0.35, "y": 0.33, "w": 0.15, "h": 0.04, "confidence": 0.90},
+    {"text": "78%", "x": 0.52, "y": 0.33, "w": 0.08, "h": 0.04, "confidence": 0.90},
+    {"text": "Loot Earned", "x": 0.35, "y": 0.42, "w": 0.15, "h": 0.04, "confidence": 0.88},
+    {"text": "Gold", "x": 0.35, "y": 0.47, "w": 0.08, "h": 0.03, "confidence": 0.87},
+    {"text": "450,000", "x": 0.44, "y": 0.47, "w": 0.10, "h": 0.03, "confidence": 0.87},
+    {"text": "Elixir", "x": 0.35, "y": 0.52, "w": 0.08, "h": 0.03, "confidence": 0.87},
+    {"text": "380,000", "x": 0.44, "y": 0.52, "w": 0.10, "h": 0.03, "confidence": 0.87},
+    {"text": "Battle Over", "x": 0.35, "y": 0.60, "w": 0.30, "h": 0.05, "confidence": 0.90}
+  ]
+}

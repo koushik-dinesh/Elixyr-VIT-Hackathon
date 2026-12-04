@@ -1,0 +1,11 @@
+{
+  "_note": "DEMO DATA — is_replay: true. Not real game data.",
+  "frame_id": "fixture_unknown_001",
+  "screen_type": "UNKNOWN",
+  "frame_width": 1920,
+  "frame_height": 1080,
+  "is_replay": true,
+  "ocr_blocks": [
+    {"text": "Loading...", "x": 0.45, "y": 0.50, "w": 0.10, "h": 0.04, "confidence": 0.70}
+  ]
+}

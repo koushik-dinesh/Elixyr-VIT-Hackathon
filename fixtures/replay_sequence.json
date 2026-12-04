@@ -1,0 +1,11 @@
+{
+  "_note": "DEMO DATA — is_replay: true. Full 5-step demo sequence metadata.",
+  "sequence_name": "standard_demo",
+  "steps": [
+    {"order": 1, "fixture": "home_village_demo", "screen_type": "HOME_VILLAGE"},
+    {"order": 2, "fixture": "war_screen_demo",   "screen_type": "WAR_SCREEN"},
+    {"order": 3, "fixture": "enemy_preview_demo","screen_type": "ENEMY_PREVIEW"},
+    {"order": 4, "fixture": "raid_active_demo",  "screen_type": "RAID_ACTIVE"},
+    {"order": 5, "fixture": "raid_result_demo",  "screen_type": "RAID_RESULT"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "_note": "DEMO DATA — is_replay: true. Not real game data.",
+  "frame_id": "fixture_enemy_001",
+  "screen_type": "ENEMY_PREVIEW",
+  "frame_width": 1920,
+  "frame_height": 1080,
+  "is_replay": true,
+  "ocr_blocks": [
+    {"text": "Scout", "x": 0.42, "y": 0.04, "w": 0.16, "h": 0.04, "confidence": 0.90},
+    {"text": "Enemy Village", "x": 0.35, "y": 0.09, "w": 0.30, "h": 0.04, "confidence": 0.88},
+    {"text": "Town Hall 11", "x": 0.44, "y": 0.35, "w": 0.12, "h": 0.04, "confidence": 0.90},
+    {"text": "Available Gold", "x": 0.15, "y": 0.80, "w": 0.15, "h": 0.03, "confidence": 0.87},
+    {"text": "450,000", "x": 0.16, "y": 0.84, "w": 0.10, "h": 0.03, "confidence": 0.85},
+    {"text": "Available Elixir", "x": 0.60, "y": 0.80, "w": 0.15, "h": 0.03, "confidence": 0.87},
+    {"text": "380,000", "x": 0.61, "y": 0.84, "w": 0.10, "h": 0.03, "confidence": 0.85},
+    {"text": "Start Attack", "x": 0.35, "y": 0.90, "w": 0.30, "h": 0.06, "confidence": 0.95},
+    {"text": "#P2LQRV8G", "x": 0.42, "y": 0.14, "w": 0.16, "h": 0.03, "confidence": 0.80},
+    {"text": "Village Info", "x": 0.68, "y": 0.90, "w": 0.15, "h": 0.04, "confidence": 0.85},
+    {"text": "Defense Log", "x": 0.68, "y": 0.84, "w": 0.15, "h": 0.04, "confidence": 0.83}
+  ]
+}

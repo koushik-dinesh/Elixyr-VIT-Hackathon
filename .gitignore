@@ -1,0 +1,78 @@
+# ============================================================
+# ELIXYR — Root .gitignore
+# ============================================================
+
+# --- Credentials & Secrets ---
+.env
+.env.local
+.env.*.local
+backend/.env
+*.key
+*.pem
+*.p12
+*.p8
+*.jks
+*.mobileprovision
+
+# --- Python ---
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/**/*.pyo
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/elixyr.db
+backend/elixyr.db-journal
+*.db
+*.db-journal
+
+# --- React Native / Node ---
+mobile/node_modules/
+mobile/.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.tsbuildinfo
+
+# --- iOS ---
+mobile/ios/build/
+mobile/ios/Pods/
+mobile/ios/DerivedData/
+mobile/ios/**/*.xcworkspace/xcuserdata/
+mobile/ios/**/*.pbxuser
+mobile/ios/**/*.mode1v3
+mobile/ios/**/*.mode2v3
+mobile/ios/**/*.perspectivev3
+mobile/ios/**/*.xccheckout
+mobile/ios/**/*.moved-aside
+mobile/ios/xcuserdata/
+
+# --- Android ---
+mobile/android/build/
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/android/captures/
+mobile/android/generatedJava/
+mobile/android/.idea/
+mobile/android/keystores/
+*.apk
+*.aab
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- Expo (keeping for safety — project uses bare RN, not Expo) ---
+.expo/
+dist/
+web-build/
+expo-env.d.ts
